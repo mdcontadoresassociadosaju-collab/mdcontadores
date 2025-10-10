@@ -9,19 +9,19 @@ export const Testimonials = () => {
       name: "Mariana Silva",
       role: "Proprietária - Boutique Elegância",
       image: testimonial1,
-      text: "Desde que contratei o serviço, nunca mais me preocupei com multas. O atendimento é rápido e sempre esclarece minhas dúvidas."
+      text: "Economizei R$ 1.800/mês com o planejamento tributário. Em 6 meses já recuperei todo o investimento. Nunca mais tive multas!"
     },
     {
       name: "Carlos Mendes",
       role: "Fundador - Tech Solutions",
       image: testimonial2,
-      text: "O planejamento tributário me ajudou a economizar mais de 30% em impostos. Profissionais competentes e confiáveis."
+      text: "Reduzi 40% dos impostos legalmente. O diagnóstico gratuito mostrou oportunidades que eu nem sabia que existiam. ROI incrível!"
     },
     {
       name: "Ana Paula Costa",
       role: "Diretora - Clínica Vida Saudável",
       image: testimonial3,
-      text: "Suporte excepcional! Sempre disponíveis pelo WhatsApp e resolvem tudo com agilidade. Recomendo muito."
+      text: "Ganhei 30h por semana para focar no negócio. Resposta em 2h no WhatsApp. Economia de R$ 2.200/mês. Vale cada centavo!"
     }
   ];
 

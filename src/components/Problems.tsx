@@ -4,18 +4,18 @@ export const Problems = () => {
   const problems = [
     {
       icon: AlertTriangle,
-      title: "Multas e autuações por atraso",
-      description: "Evite penalidades que consomem seu capital de giro"
+      title: "R$ 500-2.000 em multas por mês",
+      description: "Cada atraso custa caro. Uma única multa pode ser 20% do seu faturamento mensal."
     },
     {
       icon: Clock,
-      title: "Falta de tempo para gerir fiscal e folha",
-      description: "Foque no seu negócio enquanto cuidamos da burocracia"
+      title: "40h/semana perdidas com burocracia",
+      description: "Tempo que você poderia usar para vender e crescer seu negócio."
     },
     {
       icon: TrendingDown,
-      title: "Perda de dinheiro por escolhas tributárias erradas",
-      description: "Planejamento tributário pode reduzir seus custos legalmente"
+      title: "Até 40% a mais de impostos",
+      description: "Regime tributário errado pode custar milhares por ano desnecessariamente."
     }
   ];
 
@@ -24,10 +24,10 @@ export const Problems = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-12 animate-fade-in">
           <h2 className="text-3xl lg:text-4xl font-bold mb-4">
-            Cansado de multas, burocracia e surpresas fiscais?
+            Você está perdendo R$ 2.000+ por mês com essas armadilhas fiscais?
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Esses são os principais desafios que micro e pequenas empresas enfrentam
+            <strong>9 em cada 10 empresas</strong> pagam impostos desnecessários. Não seja mais uma vítima.
           </p>
         </div>
 

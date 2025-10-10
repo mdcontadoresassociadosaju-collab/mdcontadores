@@ -2,9 +2,9 @@ import { Award, Clock, MessageCircle } from "lucide-react";
 
 export const TrustSignals = () => {
   const signals = [
-    { icon: Award, text: "+10 anos no mercado" },
-    { icon: MessageCircle, text: "Atendimento por WhatsApp" },
-    { icon: Clock, text: "Especialistas em MEI e Simples" },
+    { icon: Award, text: "500+ empresas atendidas" },
+    { icon: MessageCircle, text: "Resposta em até 2h" },
+    { icon: Clock, text: "0 multas nos últimos 2 anos" },
   ];
 
   return (

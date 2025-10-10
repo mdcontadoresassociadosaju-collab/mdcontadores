@@ -5,7 +5,7 @@ import heroImage from "@/assets/hero-image.jpg";
 export const Hero = () => {
   const handleWhatsApp = () => {
     const message = encodeURIComponent("Olá, tenho interesse em contabilidade.");
-    window.open(`https://wa.me/5511999999999?text=${message}`, '_blank');
+    window.open(`https://wa.me/5579999799084?text=${message}`, '_blank');
   };
 
   const handleDiagnostico = () => {
@@ -19,12 +19,25 @@ export const Hero = () => {
           {/* Left - Content with Primary Background */}
           <div className="relative z-10 animate-fade-in">
             <div className="bg-primary text-primary-foreground rounded-3xl p-8 lg:p-12 shadow-2xl">
+              <div className="mb-4">
+                <h2 className="text-lg font-semibold opacity-90">MD Contadores Associados</h2>
+                <p className="text-sm opacity-75">Dia a Dia Com Você!</p>
+              </div>
+              <div className="mb-4">
+                <span className="inline-block bg-accent text-accent-foreground px-4 py-2 rounded-full text-sm font-semibold animate-pulse">
+                  ⚡ DIAGNÓSTICO GRATUITO - ÚLTIMOS 5 DIAS
+                </span>
+              </div>
               <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold mb-6 leading-tight">
-                Contabilidade que reduz surpresas e protege seu caixa
+                Pare de perder dinheiro com multas e impostos desnecessários
               </h1>
-              <p className="text-lg lg:text-xl mb-8 opacity-90">
-                Consultoria contábil completa para micro e pequenas empresas — entregamos obrigações no prazo e ajudamos você a pagar menos legalmente.
+              <p className="text-lg lg:text-xl mb-6 opacity-90">
+                <strong>+500 empresas</strong> já economizaram <strong>até 40% em impostos</strong> com nosso planejamento tributário. 
+                <br />Diagnóstico gratuito em 24h - sem compromisso.
               </p>
+              <div className="bg-primary-foreground/10 rounded-xl p-4 mb-6">
+                <p className="text-sm font-semibold">✅ Garantia: Se não economizar, devolvemos seu dinheiro</p>
+              </div>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button 
                   variant="hero" 

@@ -27,7 +27,7 @@ export const Services = () => {
 
   const handleLearnMore = (service: string) => {
     const message = encodeURIComponent(`Olá, gostaria de saber mais sobre: ${service}`);
-    window.open(`https://wa.me/5511999999999?text=${message}`, '_blank');
+    window.open(`https://wa.me/5579999799084?text=${message}`, '_blank');
   };
 
   return (

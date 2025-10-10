@@ -4,28 +4,28 @@ export const Benefits = () => {
   const benefits = [
     {
       icon: CheckCircle,
-      title: "Obrigações entregues no prazo",
-      description: "Nunca mais se preocupe com multas ou atrasos"
+      title: "R$ 0 em multas",
+      description: "100% das obrigações entregues no prazo. Garantia total."
     },
     {
       icon: MessageCircle,
-      title: "Suporte ágil via WhatsApp",
-      description: "Resposta rápida quando você mais precisa"
+      title: "Resposta em 2h",
+      description: "Suporte 24/7 via WhatsApp. Nunca mais fique na dúvida."
     },
     {
       icon: TrendingUp,
-      title: "Planejamento fiscal para reduzir custos",
-      description: "Pague apenas o necessário, de forma 100% legal"
+      title: "Até 40% menos impostos",
+      description: "Economia média de R$ 1.200/mês com planejamento correto."
     },
     {
       icon: Shield,
-      title: "Proteção contra riscos fiscais",
-      description: "Mantenha sua empresa sempre em conformidade"
+      title: "100% em conformidade",
+      description: "Sua empresa sempre protegida contra riscos fiscais."
     },
     {
       icon: Clock,
-      title: "Mais tempo para seu negócio",
-      description: "Deixe a burocracia conosco e foque no crescimento"
+      title: "40h/semana liberadas",
+      description: "Foque 100% no crescimento. Deixe a burocracia conosco."
     }
   ];
 
@@ -34,10 +34,10 @@ export const Benefits = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-12 animate-fade-in">
           <h2 className="text-3xl lg:text-4xl font-bold mb-4">
-            Por que escolher nossa contabilidade?
+            Resultados comprovados em 30 dias
           </h2>
           <p className="text-lg opacity-90 max-w-2xl mx-auto">
-            Benefícios reais para sua empresa crescer com segurança
+            Veja o que nossos clientes conquistaram apenas no primeiro mês
           </p>
         </div>
 

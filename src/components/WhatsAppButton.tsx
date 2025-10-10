@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 export const WhatsAppButton = () => {
   const handleClick = () => {
     const message = encodeURIComponent("Olá, tenho interesse em contabilidade.");
-    window.open(`https://wa.me/5511999999999?text=${message}`, '_blank');
+    window.open(`https://wa.me/5579999799084?text=${message}`, '_blank');
     
     // Track event
     if (typeof window !== 'undefined' && (window as any).gtag) {

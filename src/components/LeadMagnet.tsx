@@ -41,11 +41,15 @@ export const LeadMagnet = () => {
             <Download className="h-10 w-10" />
           </div>
           <h2 className="text-3xl lg:text-4xl font-bold mb-4 animate-fade-in">
-            Baixe nosso Checklist Gratuito
+            🎯 PLANILHA QUE ECONOMIZOU R$ 50.000+ EM 2024
           </h2>
           <p className="text-lg mb-8 opacity-90 animate-fade-in">
-            <strong>Obrigações Fiscais 2025</strong> - Tenha em mãos todos os prazos importantes para não perder nenhum vencimento
+            <strong>Calculadora de Impostos 2025</strong> - Descubra exatamente quanto você está perdendo e como economizar até 40% legalmente
           </p>
+          <div className="bg-accent-foreground/10 rounded-xl p-4 mb-6 max-w-2xl mx-auto">
+            <p className="text-sm font-semibold">⚡ ÚLTIMOS 3 DIAS - 100% GRATUITO</p>
+            <p className="text-xs opacity-75">Valor normal: R$ 297 - Hoje: GRÁTIS</p>
+          </div>
           
           <form onSubmit={handleDownload} className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto animate-slide-up">
             <Input

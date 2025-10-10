@@ -14,9 +14,7 @@ import { toast } from "sonner";
 export const ContactForm = () => {
   const [formData, setFormData] = useState({
     name: "",
-    whatsapp: "",
-    company: "",
-    service: ""
+    whatsapp: ""
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -40,14 +38,13 @@ export const ContactForm = () => {
     // Simulate API call
     setTimeout(() => {
       toast.success("Formulário enviado! Entraremos em contato em até 24h via WhatsApp.");
-      setFormData({ name: "", whatsapp: "", company: "", service: "" });
+      setFormData({ name: "", whatsapp: "" });
       setIsSubmitting(false);
       
       // Track conversion event
       if (typeof window !== 'undefined' && (window as any).gtag) {
         (window as any).gtag('event', 'lead_form_submit', {
-          name: formData.name,
-          service: formData.service
+          name: formData.name
         });
       }
     }, 1000);
@@ -59,11 +56,14 @@ export const ContactForm = () => {
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-12 animate-fade-in">
             <h2 className="text-3xl lg:text-4xl font-bold mb-4">
-              Solicite seu diagnóstico gratuito
+              🚀 DIAGNÓSTICO GRATUITO - ÚLTIMOS 5 DIAS
             </h2>
             <p className="text-lg text-muted-foreground">
-              Preencha o formulário e nossa equipe entrará em contato em até 24h
+              Descubra quanto você está perdendo em impostos. <strong>Análise completa em 24h</strong>
             </p>
+            <div className="bg-accent/10 rounded-xl p-4 mt-4 max-w-2xl mx-auto">
+              <p className="text-sm font-semibold text-accent">✅ Garantia: Se não economizar, devolvemos seu dinheiro</p>
+            </div>
           </div>
 
           <form onSubmit={handleSubmit} className="bg-card rounded-2xl p-8 shadow-lg border border-border animate-slide-up">
@@ -91,7 +91,7 @@ export const ContactForm = () => {
                 <Input
                   id="whatsapp"
                   type="tel"
-                  placeholder="(11) 99999-9999"
+                  placeholder="(79) 9 9979-9084"
                   value={formData.whatsapp}
                   onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
                   className="mt-2 h-12"
@@ -99,41 +99,6 @@ export const ContactForm = () => {
                 />
               </div>
 
-              <div>
-                <Label htmlFor="company" className="text-base">
-                  Nome da empresa (opcional)
-                </Label>
-                <Input
-                  id="company"
-                  type="text"
-                  placeholder="Sua empresa"
-                  value={formData.company}
-                  onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                  className="mt-2 h-12"
-                  maxLength={100}
-                />
-              </div>
-
-              <div>
-                <Label htmlFor="service" className="text-base">
-                  Tipo de serviço
-                </Label>
-                <Select
-                  value={formData.service}
-                  onValueChange={(value) => setFormData({ ...formData, service: value })}
-                >
-                  <SelectTrigger className="mt-2 h-12">
-                    <SelectValue placeholder="Selecione um serviço" />
-                  </SelectTrigger>
-                  <SelectContent className="bg-popover">
-                    <SelectItem value="abertura">Abertura de empresa</SelectItem>
-                    <SelectItem value="escrituracao">Escrituração fiscal</SelectItem>
-                    <SelectItem value="folha">Folha e encargos</SelectItem>
-                    <SelectItem value="planejamento">Planejamento tributário</SelectItem>
-                    <SelectItem value="geral">Consultoria geral</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
 
               <Button 
                 type="submit"
@@ -142,7 +107,7 @@ export const ContactForm = () => {
                 className="w-full"
                 disabled={isSubmitting}
               >
-                {isSubmitting ? "Enviando..." : "Solicitar diagnóstico"}
+                {isSubmitting ? "Enviando..." : "🚀 QUERO ECONOMIZAR AGORA"}
               </Button>
 
               <p className="text-sm text-muted-foreground text-center">

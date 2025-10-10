@@ -11,13 +11,13 @@ export const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Contato</h3>
             <div className="space-y-3">
-              <a href="tel:+5511999999999" className="flex items-center gap-2 hover:text-accent transition-colors">
+              <a href="tel:+5579999799084" className="flex items-center gap-2 hover:text-accent transition-colors">
                 <Phone className="h-4 w-4" />
-                <span>(11) 99999-9999</span>
+                <span>(79) 9 9979-9084</span>
               </a>
-              <a href="mailto:contato@contabilidade.com.br" className="flex items-center gap-2 hover:text-accent transition-colors">
+              <a href="mailto:contabmm@hotmail.com" className="flex items-center gap-2 hover:text-accent transition-colors">
                 <Mail className="h-4 w-4" />
-                <span>contato@contabilidade.com.br</span>
+                <span>contabmm@hotmail.com</span>
               </a>
               <div className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 mt-1 flex-shrink-0" />
@@ -60,7 +60,10 @@ export const Footer = () => {
 
         <div className="border-t border-primary-foreground/20 pt-8 text-center">
           <p className="text-sm opacity-75">
-            © {currentYear} Contabilidade Digital. Todos os direitos reservados.
+            © {currentYear} MD Contadores Associados. Todos os direitos reservados.
+          </p>
+          <p className="text-sm mt-1 opacity-90 font-medium">
+            Dia a Dia Com Você!
           </p>
           <p className="text-xs mt-2 opacity-60">
             CRC/SP 123456 • CNPJ: 00.000.000/0001-00
