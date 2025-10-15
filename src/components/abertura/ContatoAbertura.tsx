@@ -1,0 +1,128 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
+import { CheckCircle } from "lucide-react";
+
+export const ContatoAbertura = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    whatsapp: "",
+    servico: ""
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!formData.name.trim() || !formData.whatsapp.trim()) {
+      toast.error("Por favor, preencha os campos obrigatórios");
+      return;
+    }
+
+    const phoneRegex = /^[\d\s\(\)\-\+]+$/;
+    if (!phoneRegex.test(formData.whatsapp)) {
+      toast.error("Por favor, insira um número de WhatsApp válido");
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    setTimeout(() => {
+      toast.success("Formulário enviado! Entraremos em contato em até 24h via WhatsApp.");
+      setFormData({ name: "", whatsapp: "", servico: "" });
+      setIsSubmitting(false);
+      
+      if (typeof window !== 'undefined' && (window as any).gtag) {
+        (window as any).gtag('event', 'consultoria_submit', {
+          name: formData.name,
+          servico: formData.servico
+        });
+      }
+    }, 1000);
+  };
+
+  return (
+    <section id="contato-abertura" className="py-20 bg-white">
+      <div className="container mx-auto px-4">
+        <div className="max-w-2xl mx-auto">
+          <div className="text-center mb-12 animate-fade-in">
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+              Agende sua consultoria gratuita
+            </h2>
+            <p className="text-lg text-gray-600">
+              Responderemos em até 24h. Sem compromisso, sem custo.
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="bg-gray-50 rounded-xl p-8 shadow-sm animate-slide-up">
+            <div className="space-y-6">
+              <div>
+                <Label htmlFor="name" className="text-base text-gray-700">
+                  Nome completo *
+                </Label>
+                <Input
+                  id="name"
+                  type="text"
+                  placeholder="Seu nome"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  className="mt-2 h-12 bg-white"
+                  required
+                  maxLength={100}
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="whatsapp" className="text-base text-gray-700">
+                  WhatsApp *
+                </Label>
+                <Input
+                  id="whatsapp"
+                  type="tel"
+                  placeholder="(79) 9 9979-9084"
+                  value={formData.whatsapp}
+                  onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
+                  className="mt-2 h-12 bg-white"
+                  required
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="servico" className="text-base text-gray-700">
+                  Qual serviço você precisa?
+                </Label>
+                <select
+                  id="servico"
+                  value={formData.servico}
+                  onChange={(e) => setFormData({ ...formData, servico: e.target.value })}
+                  className="mt-2 h-12 w-full bg-white border border-gray-300 rounded-xl px-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Selecione uma opção</option>
+                  <option value="abertura">Abrir minha empresa</option>
+                  <option value="troca">Trocar de contabilidade</option>
+                  <option value="ambos">Não tenho certeza ainda</option>
+                </select>
+              </div>
+
+              <Button 
+                type="submit"
+                size="lg"
+                className="w-full bg-blue-600 text-white hover:bg-blue-700"
+                disabled={isSubmitting}
+              >
+                <CheckCircle className="mr-2 h-5 w-5" />
+                {isSubmitting ? "Enviando..." : "Agendar consultoria gratuita"}
+              </Button>
+
+              <p className="text-sm text-gray-500 text-center">
+                🔒 Responderemos em até 24h via WhatsApp. Seus dados são confidenciais.
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+};
