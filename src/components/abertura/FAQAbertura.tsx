@@ -26,25 +26,25 @@ export const FAQAbertura = () => {
   ];
 
   return (
-    <section className="py-20 bg-gray-50">
-      <div className="container mx-auto px-4">
+    <section className="py-12 sm:py-16 md:py-20 bg-gray-50">
+      <div className="container mx-auto px-4 sm:px-6">
         <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-12 animate-fade-in">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-8 sm:mb-12 animate-fade-in">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
               Perguntas frequentes
             </h2>
-            <p className="text-lg text-gray-600">
+            <p className="text-base sm:text-lg text-gray-600">
               Tire suas dúvidas sobre abertura e troca de contabilidade
             </p>
           </div>
 
           <Accordion type="single" collapsible className="animate-slide-up bg-white rounded-xl shadow-sm">
             {faqs.map((faq, index) => (
-              <AccordionItem key={index} value={`item-${index}`} className="border-gray-200 px-6">
-                <AccordionTrigger className="text-left text-lg font-semibold text-gray-900 hover:text-blue-600">
+              <AccordionItem key={index} value={`item-${index}`} className="border-gray-200 px-4 sm:px-6">
+                <AccordionTrigger className="text-left text-base sm:text-lg font-semibold text-gray-900 hover:text-blue-600 py-4 sm:py-6">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-gray-600">
+                <AccordionContent className="text-sm sm:text-base text-gray-600 pb-4 sm:pb-6 leading-relaxed">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>

@@ -1,68 +1,218 @@
 import { Star } from "lucide-react";
-import testimonial1 from "@/assets/testimonial-1.jpg";
-import testimonial2 from "@/assets/testimonial-2.jpg";
-import testimonial3 from "@/assets/testimonial-3.jpg";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import googleLogo from "@/assets/google.svg";
+import { useState, useEffect } from "react";
 
 export const ProvaSocial = () => {
+  const [scrollPosition, setScrollPosition] = useState(0);
   const testimonials = [
     {
       name: "João Silva",
-      role: "Empreendedor",
-      image: testimonial1,
-      text: "Com a MD Contadores consegui abrir minha empresa em menos de uma semana, sem me preocupar com burocracia."
+      rating: 5,
+      date: "12 de Set. 2025",
+      text: "Com a MD Contadores consegui abrir minha empresa em menos de uma semana, sem me preocupar com burocracia. Atendimento excepcional!"
     },
     {
       name: "Maria Oliveira",
-      role: "Proprietária - Loja de Roupas",
-      image: testimonial2,
-      text: "A troca de contabilidade foi tranquila e sem dor de cabeça. Toda a transição foi feita com cuidado e atenção."
+      rating: 5,
+      date: "15 de Set. 2025",
+      text: "A troca de contabilidade foi tranquila e sem dor de cabeça. Toda a transição foi feita com cuidado e atenção. Recomendo!"
     },
     {
       name: "Pedro Costa",
-      role: "Consultor",
-      image: testimonial3,
+      rating: 5,
+      date: "18 de Set. 2025",
       text: "Atendimento personalizado desde o primeiro dia. Senti segurança em todo o processo de abertura da minha empresa."
+    },
+    {
+      name: "Ana Santos",
+      rating: 5,
+      date: "10 de Out. 2025",
+      text: "Profissionais competentes e muito organizados. Me ajudaram com toda a documentação da abertura da empresa."
+    },
+    {
+      name: "Carlos Mendes",
+      rating: 5,
+      date: "8 de Out. 2025",
+      text: "Excelente serviço! Troquei de contabilidade sem nenhum problema. Equipe muito atenciosa e eficiente."
+    },
+    {
+      name: "Lucia Ferreira",
+      rating: 5,
+      date: "13 de Out. 2025",
+      text: "Processo de abertura muito rápido e sem complicações. Recomendo para quem quer abrir empresa."
     }
   ];
 
-  return (
-    <section className="py-20 bg-gray-50">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12 animate-fade-in">
-          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-            O que nossos clientes dizem
-          </h2>
-          <p className="text-lg text-gray-600">
-            Depoimentos reais de empreendedores que confiaram em nós
-          </p>
-        </div>
+  // Detectar scroll e atualizar indicadores
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollContainer = document.querySelector('.scrollbar-hide');
+      if (scrollContainer) {
+        const scrollLeft = scrollContainer.scrollLeft;
+        setScrollPosition(scrollLeft);
+      }
+    };
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {testimonials.map((testimonial, index) => (
-            <div 
-              key={index}
-              className="bg-white rounded-xl p-8 shadow-sm hover:shadow-md transition-all duration-300 animate-slide-up"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div className="flex gap-1 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-5 w-5 fill-blue-500 text-blue-500" />
-                ))}
-              </div>
-              <p className="text-gray-600 mb-6 italic">"{testimonial.text}"</p>
-              <div className="flex items-center gap-4">
-                <img 
-                  src={testimonial.image} 
-                  alt={testimonial.name}
-                  className="w-14 h-14 rounded-full object-cover"
-                />
-                <div>
-                  <p className="font-semibold text-gray-900">{testimonial.name}</p>
-                  <p className="text-sm text-gray-500">{testimonial.role}</p>
+    const scrollContainer = document.querySelector('.scrollbar-hide');
+    if (scrollContainer) {
+      scrollContainer.addEventListener('scroll', handleScroll);
+      return () => scrollContainer.removeEventListener('scroll', handleScroll);
+    }
+  }, []);
+
+  // Carrossel automático a cada 3 segundos
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const scrollContainer = document.querySelector('.scrollbar-hide');
+      if (scrollContainer) {
+        const cardWidth = 320; // largura do card + gap
+        const containerWidth = scrollContainer.clientWidth;
+        const currentScroll = scrollContainer.scrollLeft;
+        const centerPosition = currentScroll + (containerWidth / 2);
+        const currentIndex = Math.round((centerPosition - (cardWidth / 2)) / cardWidth);
+        const nextIndex = (currentIndex + 1) % testimonials.length;
+        
+        // Centralizar o próximo card
+        const nextPosition = (nextIndex * cardWidth) - (containerWidth / 2) + (cardWidth / 2);
+        const maxScroll = (testimonials.length - 1) * cardWidth;
+        
+        if (nextIndex === 0) {
+          // Volta para o início
+          scrollContainer.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          // Vai para o próximo centralizado
+          scrollContainer.scrollTo({ left: Math.max(0, Math.min(nextPosition, maxScroll)), behavior: 'smooth' });
+        }
+      }
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [testimonials.length]);
+
+  return (
+    <section className="bg-white">
+      <div className="container mx-auto px-4">
+        <div className="max-w-6xl mx-auto mt-4 md:mt-6">
+          {/* Header com Rating */}
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+            <div className="text-center md:text-left mb-4 md:mb-0">
+              <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">
+                O Que Nossos Clientes Dizem Sobre Nós
+              </h2>
+              
+              {/* Layout Mobile */}
+              <div className="md:hidden text-center">
+                <div className="text-3xl font-bold text-gray-800 mb-2">5.00</div>
+                <div className="flex items-center justify-center gap-2 mb-3">
+                  <img 
+                    src={googleLogo} 
+                    alt="Google" 
+                    className="w-4 h-4"
+                  />
+                  <div className="flex">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-3 h-3 text-yellow-400 fill-current" />
+                    ))}
+                  </div>
+                  <span className="text-gray-400">|</span>
+                  <span className="text-gray-600 text-sm">38 avaliações</span>
                 </div>
+                <Button className="bg-gray-100 text-gray-700 font-normal py-2 px-4 rounded-md text-sm border border-gray-300 hover:bg-gray-200 h-auto min-h-[2rem] whitespace-normal">
+                  Escrever avaliação
+                </Button>
+              </div>
+
+              {/* Layout Desktop */}
+              <div className="hidden md:flex items-center gap-4">
+                <span className="text-3xl font-bold text-gray-800">5.00</span>
+                <span className="text-gray-400">|</span>
+                <img 
+                  src={googleLogo} 
+                  alt="Google" 
+                  className="w-4 h-4"
+                />
+                <div className="flex">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 text-yellow-400 fill-current" />
+                  ))}
+                </div>
+                <span className="text-gray-400">|</span>
+                <span className="text-gray-600 text-sm">24 avaliações</span>
               </div>
             </div>
-          ))}
+            
+            <div className="hidden md:block text-center md:text-right">
+              <Button className="bg-gray-100 text-gray-700 font-normal py-2 px-4 rounded-md text-sm border border-gray-300 hover:bg-gray-200 h-auto min-h-[2rem] whitespace-normal">
+                Escrever avaliação
+              </Button>
+            </div>
+          </div>
+
+
+            {/* Testimonials Carousel */}
+            <div className="relative">
+              <div className="overflow-x-auto scrollbar-hide">
+                <div className="flex gap-6 pb-4" style={{ width: `${testimonials.length * 320}px` }}>
+                {testimonials.map((testimonial, index) => (
+                  <Card key={index} className="p-6 bg-white shadow-md border border-gray-200 w-[300px] h-[220px] hover:shadow-lg transition-shadow duration-200 flex flex-col">
+                    <div className="flex items-center justify-between mb-6">
+                      <div className="flex">
+                        {[...Array(testimonial.rating)].map((_, i) => (
+                          <Star key={i} className="w-4 h-4 text-yellow-400 fill-current" />
+                        ))}
+                      </div>
+                      <span className="text-xs text-gray-500" style={{ fontFamily: 'Roboto, sans-serif' }}>{testimonial.date}</span>
+                    </div>
+                    <p className="text-gray-800 mb-4 leading-relaxed text-xs flex-grow overflow-hidden" style={{ fontFamily: 'Roboto, sans-serif', height: '100px' }}>{testimonial.text}</p>
+                    <div className="flex items-end justify-between mt-auto">
+                      <div className="flex items-center gap-2">
+                        <div className="w-6 h-6 bg-gray-300 rounded-full flex items-center justify-center">
+                          <span className="text-gray-600 text-xs font-bold" style={{ fontFamily: 'Roboto, sans-serif' }}>
+                            {testimonial.name[0]}
+                          </span>
+                        </div>
+                        <span className="text-xs font-medium text-gray-600" style={{ fontFamily: 'Roboto, sans-serif' }}>{testimonial.name}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <img 
+                          src={googleLogo} 
+                          alt="Google" 
+                          className="w-[18px] h-[18px]"
+                        />
+                      </div>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            </div>
+            
+            {/* Indicadores Minimalistas */}
+            <div className="flex items-center justify-center mt-6 gap-2">
+              {testimonials.map((_, index) => {
+                const scrollContainer = document.querySelector('.scrollbar-hide');
+                let isActive = false;
+                
+                if (scrollContainer) {
+                  const cardWidth = 320; // largura do card + gap
+                  const containerWidth = scrollContainer.clientWidth;
+                  const centerPosition = scrollPosition + (containerWidth / 2);
+                  const currentIndex = Math.round((centerPosition - (cardWidth / 2)) / cardWidth);
+                  isActive = index === currentIndex;
+                }
+                
+                return (
+                  <div 
+                    key={index} 
+                    className={`w-2 h-2 rounded-full transition-colors ${
+                      isActive ? 'bg-gray-800' : 'bg-gray-300'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>

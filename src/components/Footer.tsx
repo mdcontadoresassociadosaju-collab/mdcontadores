@@ -15,13 +15,13 @@ export const Footer = () => {
                 <Phone className="h-4 w-4" />
                 <span>(79) 9 9979-9084</span>
               </a>
-              <a href="mailto:contabmm@hotmail.com" className="flex items-center gap-2 hover:text-accent transition-colors">
+              <a href="mailto:contato@mdcontadores.com.br" className="flex items-center gap-2 hover:text-accent transition-colors">
                 <Mail className="h-4 w-4" />
-                <span>contabmm@hotmail.com</span>
+                <span>contato@mdcontadores.com.br</span>
               </a>
               <div className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 mt-1 flex-shrink-0" />
-                <span>São Paulo, SP - Brasil<br />Atendimento online em todo o país</span>
+                <span>R Antonio Dultra 1153, Centro, Itabaiana, SE<br />Escritório em Aracaju - Atendimento online em todo o país</span>
               </div>
             </div>
           </div>
@@ -51,9 +51,17 @@ export const Footer = () => {
                 <a href="#" className="hover:text-accent transition-colors">Termos de uso</a>
               </li>
             </ul>
-            <div className="mt-4 flex items-center gap-2 text-sm opacity-75">
-              <Shield className="h-4 w-4" />
-              <span>Conexão segura SSL</span>
+            <div className="mt-4 space-y-2 text-sm opacity-75">
+              <div className="flex items-center gap-2">
+                <Shield className="h-4 w-4" />
+                <span>Conexão segura SSL</span>
+              </div>
+              <div>
+                <p className="font-medium">Horário de Atendimento:</p>
+                <p>Segunda a Sexta: 8h às 18h</p>
+                <p>Sábado: 8h às 12h</p>
+                <p className="text-accent mt-1">WhatsApp 24/7</p>
+              </div>
             </div>
           </div>
         </div>
@@ -66,7 +74,7 @@ export const Footer = () => {
             Dia a Dia Com Você!
           </p>
           <p className="text-xs mt-2 opacity-60">
-            CRC/SP 123456 • CNPJ: 00.000.000/0001-00
+            CRC: 2987-SE • CNPJ: 36.243.805/0001-03
           </p>
         </div>
       </div>

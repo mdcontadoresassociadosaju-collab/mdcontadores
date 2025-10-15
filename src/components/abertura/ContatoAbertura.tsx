@@ -44,22 +44,22 @@ export const ContatoAbertura = () => {
   };
 
   return (
-    <section id="contato-abertura" className="py-20 bg-white">
-      <div className="container mx-auto px-4">
+    <section id="contato-abertura" className="py-12 sm:py-16 md:py-20 bg-white">
+      <div className="container mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-12 animate-fade-in">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-8 sm:mb-12 animate-fade-in">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
               Agende sua consultoria gratuita
             </h2>
-            <p className="text-lg text-gray-600">
+            <p className="text-base sm:text-lg text-gray-600">
               Responderemos em até 24h. Sem compromisso, sem custo.
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="bg-gray-50 rounded-xl p-8 shadow-sm animate-slide-up">
-            <div className="space-y-6">
+          <form onSubmit={handleSubmit} className="bg-gray-50 rounded-xl p-4 sm:p-6 lg:p-8 shadow-sm animate-slide-up">
+            <div className="space-y-4 sm:space-y-6">
               <div>
-                <Label htmlFor="name" className="text-base text-gray-700">
+                <Label htmlFor="name" className="text-sm sm:text-base text-gray-700">
                   Nome completo *
                 </Label>
                 <Input
@@ -68,14 +68,14 @@ export const ContatoAbertura = () => {
                   placeholder="Seu nome"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="mt-2 h-12 bg-white"
+                  className="mt-2 h-10 sm:h-12 bg-white text-sm sm:text-base"
                   required
                   maxLength={100}
                 />
               </div>
 
               <div>
-                <Label htmlFor="whatsapp" className="text-base text-gray-700">
+                <Label htmlFor="whatsapp" className="text-sm sm:text-base text-gray-700">
                   WhatsApp *
                 </Label>
                 <Input
@@ -84,20 +84,20 @@ export const ContatoAbertura = () => {
                   placeholder="(79) 9 9979-9084"
                   value={formData.whatsapp}
                   onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
-                  className="mt-2 h-12 bg-white"
+                  className="mt-2 h-10 sm:h-12 bg-white text-sm sm:text-base"
                   required
                 />
               </div>
 
               <div>
-                <Label htmlFor="servico" className="text-base text-gray-700">
+                <Label htmlFor="servico" className="text-sm sm:text-base text-gray-700">
                   Qual serviço você precisa?
                 </Label>
                 <select
                   id="servico"
                   value={formData.servico}
                   onChange={(e) => setFormData({ ...formData, servico: e.target.value })}
-                  className="mt-2 h-12 w-full bg-white border border-gray-300 rounded-xl px-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="mt-2 h-10 sm:h-12 w-full bg-white border border-gray-300 rounded-xl px-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base"
                 >
                   <option value="">Selecione uma opção</option>
                   <option value="abertura">Abrir minha empresa</option>
@@ -109,14 +109,19 @@ export const ContatoAbertura = () => {
               <Button 
                 type="submit"
                 size="lg"
-                className="w-full bg-blue-600 text-white hover:bg-blue-700"
+                className="w-full bg-blue-600 text-white hover:bg-blue-700 h-10 sm:h-12 text-sm sm:text-base"
                 disabled={isSubmitting}
               >
-                <CheckCircle className="mr-2 h-5 w-5" />
-                {isSubmitting ? "Enviando..." : "Agendar consultoria gratuita"}
+                <CheckCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+                <span className="hidden sm:inline">
+                  {isSubmitting ? "Enviando..." : "Agendar consultoria gratuita"}
+                </span>
+                <span className="sm:hidden">
+                  {isSubmitting ? "Enviando..." : "Agendar consultoria"}
+                </span>
               </Button>
 
-              <p className="text-sm text-gray-500 text-center">
+              <p className="text-xs sm:text-sm text-gray-500 text-center">
                 🔒 Responderemos em até 24h via WhatsApp. Seus dados são confidenciais.
               </p>
             </div>

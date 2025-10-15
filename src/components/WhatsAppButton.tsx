@@ -18,10 +18,10 @@ export const WhatsAppButton = () => {
     <Button
       onClick={handleClick}
       size="icon"
-      className="fixed bottom-6 right-6 h-14 w-14 rounded-full bg-accent hover:bg-accent/90 shadow-2xl z-50 animate-fade-in hover:scale-110 transition-all duration-300"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-green-500 hover:bg-green-600 shadow-2xl z-50 animate-fade-in hover:scale-110 transition-all duration-300"
       aria-label="Falar no WhatsApp"
     >
-      <MessageCircle className="h-7 w-7" />
+      <MessageCircle className="h-5 w-5 sm:h-7 sm:w-7 text-white" />
     </Button>
   );
 };

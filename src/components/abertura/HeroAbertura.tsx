@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { MessageCircle, CheckCircle } from "lucide-react";
+import mdContadoresLogo from "@/assets/md-contadores.svg";
 
 export const HeroAbertura = () => {
   const handleWhatsApp = () => {
@@ -12,50 +13,59 @@ export const HeroAbertura = () => {
   };
 
   return (
-    <section className="relative py-20 lg:py-32 bg-gradient-to-b from-blue-50 to-white">
-      <div className="container mx-auto px-4">
+    <section className="relative py-12 sm:py-16 md:py-20 lg:py-32 bg-gradient-to-b from-blue-50 to-white">
+      <div className="container mx-auto px-4 sm:px-6">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="mb-8 animate-fade-in">
-            <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-              Abrir sua empresa ou trocar de contabilidade nunca foi tão simples
+          <div className="mb-6 sm:mb-8 animate-fade-in">
+            <div className="mb-6 sm:mb-8 flex justify-center">
+              <img 
+                src={mdContadoresLogo} 
+                alt="MD Contadores Associados" 
+                className="h-20 sm:h-16 md:h-20 lg:h-24 w-auto"
+              />
+            </div>
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 mb-4 sm:mb-6 leading-tight">
+              Abrir Sua Empresa Ou Trocar De Contabilidade Nunca Foi Tão Simples
             </h1>
-            <p className="text-xl lg:text-2xl text-gray-600 mb-8">
+            <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-600 mb-6 sm:mb-8 leading-relaxed">
               Ajudamos você a abrir sua empresa do jeito certo ou mudar de contabilidade sem estresse, com segurança e rapidez
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12 animate-slide-up">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-8 sm:mb-12 animate-slide-up">
             <Button 
               size="lg"
               onClick={handleConsultoria}
-              className="bg-blue-600 text-white hover:bg-blue-700 text-lg px-8"
+              className="bg-blue-600 text-white hover:bg-blue-700 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto"
             >
-              <CheckCircle className="mr-2 h-5 w-5" />
-              Agende sua consultoria gratuita
+              <CheckCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+              <span className="hidden sm:inline">Troque De Contador</span>
+              <span className="sm:hidden">Troque De Contador</span>
             </Button>
             <Button 
               variant="outline"
               size="lg"
               onClick={handleWhatsApp}
-              className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 text-lg px-8"
+              className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto"
             >
-              <MessageCircle className="mr-2 h-5 w-5" />
-              Fale com nosso especialista agora
+              <MessageCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+              <span className="hidden sm:inline">Abra Sua Empresa Grátis</span>
+              <span className="sm:hidden">Abra Sua Empresa Grátis</span>
             </Button>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6 mt-16 text-center">
-            <div className="bg-white rounded-xl p-6 shadow-sm animate-fade-in">
-              <p className="text-3xl font-bold text-blue-600 mb-2">+500</p>
-              <p className="text-gray-600">Empresas ajudadas</p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mt-12 sm:mt-16 text-center">
+            <div className="bg-white rounded-xl p-4 sm:p-6 shadow-sm animate-fade-in">
+              <p className="text-2xl sm:text-3xl font-bold text-blue-600 mb-1 sm:mb-2">+237</p>
+              <p className="text-sm sm:text-base text-gray-600">Empresas ajudadas</p>
             </div>
-            <div className="bg-white rounded-xl p-6 shadow-sm animate-fade-in" style={{ animationDelay: '0.1s' }}>
-              <p className="text-3xl font-bold text-blue-600 mb-2">100%</p>
-              <p className="text-gray-600">Clientes satisfeitos</p>
+            <div className="bg-white rounded-xl p-4 sm:p-6 shadow-sm animate-fade-in" style={{ animationDelay: '0.1s' }}>
+              <p className="text-2xl sm:text-3xl font-bold text-blue-600 mb-1 sm:mb-2">98,6%</p>
+              <p className="text-sm sm:text-base text-gray-600">Clientes satisfeitos</p>
             </div>
-            <div className="bg-white rounded-xl p-6 shadow-sm animate-fade-in" style={{ animationDelay: '0.2s' }}>
-              <p className="text-3xl font-bold text-blue-600 mb-2">7 dias</p>
-              <p className="text-gray-600">Média para abertura</p>
+            <div className="bg-white rounded-xl p-4 sm:p-6 shadow-sm animate-fade-in" style={{ animationDelay: '0.2s' }}>
+              <p className="text-2xl sm:text-3xl font-bold text-blue-600 mb-1 sm:mb-2">7 dias</p>
+              <p className="text-sm sm:text-base text-gray-600">Média para abertura</p>
             </div>
           </div>
         </div>
