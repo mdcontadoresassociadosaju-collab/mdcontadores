@@ -11,11 +11,11 @@ export const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Contato</h3>
             <div className="space-y-3">
-              <a href="tel:+5579999799084" className="flex items-center gap-2 hover:text-accent transition-colors">
+              <a href="tel:+5579999799084" className="flex items-center gap-2 hover:text-accent hover:underline transition-colors">
                 <Phone className="h-4 w-4" />
                 <span>(79) 9 9979-9084</span>
               </a>
-              <a href="mailto:contato@mdcontadores.com.br" className="flex items-center gap-2 hover:text-accent transition-colors">
+              <a href="mailto:contato@mdcontadores.com.br" className="flex items-center gap-2 hover:text-accent hover:underline transition-colors">
                 <Mail className="h-4 w-4" />
                 <span>contato@mdcontadores.com.br</span>
               </a>
@@ -30,10 +30,10 @@ export const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Serviços</h3>
             <ul className="space-y-2">
-              <li><a href="#" className="hover:text-accent transition-colors">Abertura de empresa</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors">Escrituração fiscal</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors">Folha e encargos</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors">Planejamento tributário</a></li>
+              <li><a href="#" className="hover:text-accent hover:underline transition-colors">Abertura de empresa</a></li>
+              <li><a href="#" className="hover:text-accent hover:underline transition-colors">Escrituração fiscal</a></li>
+              <li><a href="#" className="hover:text-accent hover:underline transition-colors">Folha e encargos</a></li>
+              <li><a href="#" className="hover:text-accent hover:underline transition-colors">Planejamento tributário</a></li>
             </ul>
           </div>
 
@@ -42,13 +42,13 @@ export const Footer = () => {
             <h3 className="text-lg font-semibold mb-4">Informações</h3>
             <ul className="space-y-2">
               <li>
-                <a href="#" className="flex items-center gap-2 hover:text-accent transition-colors">
+                <a href="#" className="flex items-center gap-2 hover:text-accent hover:underline transition-colors">
                   <Shield className="h-4 w-4" />
                   Política de privacidade
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-accent transition-colors">Termos de uso</a>
+                <a href="#" className="hover:text-accent hover:underline transition-colors">Termos de uso</a>
               </li>
             </ul>
             <div className="mt-4 space-y-2 text-sm opacity-75">

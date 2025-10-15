@@ -36,7 +36,7 @@ export const HeroAbertura = () => {
             <Button 
               size="lg"
               onClick={handleConsultoria}
-              className="bg-blue-600 text-white hover:bg-blue-700 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto"
+              className="bg-blue-600 text-white hover:bg-blue-700 hover:shadow-lg transition-all duration-300 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto"
             >
               <CheckCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
               <span className="hidden sm:inline">Troque De Contador</span>
@@ -46,7 +46,7 @@ export const HeroAbertura = () => {
               variant="outline"
               size="lg"
               onClick={handleWhatsApp}
-              className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto"
+              className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 hover:text-blue-700 hover:shadow-lg transition-all duration-300 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto"
             >
               <MessageCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
               <span className="hidden sm:inline">Abra Sua Empresa Grátis</span>

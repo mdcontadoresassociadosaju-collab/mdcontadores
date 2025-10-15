@@ -43,7 +43,7 @@ export const Hero = () => {
                   variant="hero" 
                   size="lg"
                   onClick={handleDiagnostico}
-                  className="bg-background text-primary hover:bg-background/90"
+                  className="bg-background text-primary hover:bg-background/90 hover:shadow-lg transition-all duration-300"
                 >
                   Solicitar diagnóstico gratuito
                 </Button>
@@ -51,7 +51,7 @@ export const Hero = () => {
                   variant="ghost-accent" 
                   size="lg"
                   onClick={handleWhatsApp}
-                  className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"
+                  className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground hover:shadow-lg transition-all duration-300"
                 >
                   <MessageCircle className="mr-2 h-5 w-5" />
                   Falar no WhatsApp

@@ -41,7 +41,7 @@ export const FAQAbertura = () => {
           <Accordion type="single" collapsible className="animate-slide-up bg-white rounded-xl shadow-sm">
             {faqs.map((faq, index) => (
               <AccordionItem key={index} value={`item-${index}`} className="border-gray-200 px-4 sm:px-6">
-                <AccordionTrigger className="text-left text-base sm:text-lg font-semibold text-gray-900 hover:text-blue-600 py-4 sm:py-6">
+                <AccordionTrigger className="text-left text-base sm:text-lg font-semibold text-gray-900 hover:text-blue-600 hover:underline py-4 sm:py-6">
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-sm sm:text-base text-gray-600 pb-4 sm:pb-6 leading-relaxed">

@@ -119,7 +119,10 @@ export const ProvaSocial = () => {
                   <span className="text-gray-400">|</span>
                   <span className="text-gray-600 text-sm">38 avaliações</span>
                 </div>
-                <Button className="bg-gray-100 text-gray-700 font-normal py-2 px-4 rounded-md text-sm border border-gray-300 hover:bg-gray-200 h-auto min-h-[2rem] whitespace-normal">
+                <Button 
+                  className="bg-gray-100 text-gray-700 font-normal py-2 px-4 rounded-md text-sm border border-gray-300 hover:bg-gray-200 hover:underline h-auto min-h-[2rem] whitespace-normal"
+                  onClick={() => window.open('https://www.google.com/maps/contrib//reviews/', '_blank')}
+                >
                   Escrever avaliação
                 </Button>
               </div>
@@ -144,7 +147,10 @@ export const ProvaSocial = () => {
             </div>
             
             <div className="hidden md:block text-center md:text-right">
-              <Button className="bg-gray-100 text-gray-700 font-normal py-2 px-4 rounded-md text-sm border border-gray-300 hover:bg-gray-200 h-auto min-h-[2rem] whitespace-normal">
+              <Button 
+                className="bg-gray-100 text-gray-700 font-normal py-2 px-4 rounded-md text-sm border border-gray-300 hover:bg-gray-200 hover:underline h-auto min-h-[2rem] whitespace-normal"
+                onClick={() => window.open('https://www.google.com/maps/contrib//reviews/', '_blank')}
+              >
                 Escrever avaliação
               </Button>
             </div>

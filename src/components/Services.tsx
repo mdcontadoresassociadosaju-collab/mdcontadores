@@ -49,15 +49,15 @@ export const Services = () => {
               className="bg-card rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 animate-slide-up border border-border group"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent group-hover:scale-110 transition-all duration-300">
-                <service.icon className="h-7 w-7 text-accent group-hover:text-accent-foreground" />
+              <div className="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent/20 group-hover:scale-110 transition-all duration-300">
+                <service.icon className="h-7 w-7 text-accent group-hover:text-accent" />
               </div>
               <h3 className="text-lg font-semibold mb-3">{service.title}</h3>
               <p className="text-sm text-muted-foreground mb-4">{service.description}</p>
               <Button 
                 variant="ghost" 
                 size="sm"
-                className="w-full text-accent hover:text-accent-foreground"
+                className="w-full text-accent hover:text-accent hover:bg-accent/10 hover:underline"
                 onClick={() => handleLearnMore(service.title)}
               >
                 Saiba mais

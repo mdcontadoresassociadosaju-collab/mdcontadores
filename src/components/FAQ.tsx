@@ -37,7 +37,7 @@ export const FAQ = () => {
           <Accordion type="single" collapsible className="animate-slide-up">
             {faqs.map((faq, index) => (
               <AccordionItem key={index} value={`item-${index}`} className="border-border">
-                <AccordionTrigger className="text-left text-lg font-semibold hover:text-accent">
+                <AccordionTrigger className="text-left text-lg font-semibold hover:text-accent hover:underline">
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground">
