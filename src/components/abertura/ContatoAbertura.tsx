@@ -9,6 +9,8 @@ export const ContatoAbertura = () => {
   const [formData, setFormData] = useState({
     name: "",
     whatsapp: "",
+    email: "",
+    segmento: "",
     servico: ""
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -16,7 +18,7 @@ export const ContatoAbertura = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!formData.name.trim() || !formData.whatsapp.trim()) {
+    if (!formData.name.trim() || !formData.whatsapp.trim() || !formData.email.trim()) {
       toast.error("Por favor, preencha os campos obrigatórios");
       return;
     }
@@ -27,11 +29,17 @@ export const ContatoAbertura = () => {
       return;
     }
 
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      toast.error("Por favor, insira um e-mail válido");
+      return;
+    }
+
     setIsSubmitting(true);
 
     setTimeout(() => {
       toast.success("Formulário enviado! Entraremos em contato em até 24h via WhatsApp.");
-      setFormData({ name: "", whatsapp: "", servico: "" });
+      setFormData({ name: "", whatsapp: "", email: "", segmento: "", servico: "" });
       setIsSubmitting(false);
       
       if (typeof window !== 'undefined' && (window as any).gtag) {
@@ -87,6 +95,45 @@ export const ContatoAbertura = () => {
                   className="mt-2 h-10 sm:h-12 bg-white text-sm sm:text-base"
                   required
                 />
+              </div>
+
+              <div>
+                <Label htmlFor="email" className="text-sm sm:text-base text-gray-700">
+                  E-mail *
+                </Label>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="seu@email.com"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className="mt-2 h-10 sm:h-12 bg-white text-sm sm:text-base"
+                  required
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="segmento" className="text-sm sm:text-base text-gray-700">
+                  Segmento da empresa
+                </Label>
+                <select
+                  id="segmento"
+                  value={formData.segmento}
+                  onChange={(e) => setFormData({ ...formData, segmento: e.target.value })}
+                  className="mt-2 h-10 sm:h-12 w-full bg-white border border-gray-300 rounded-xl px-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base"
+                >
+                  <option value="">Selecione o segmento</option>
+                  <option value="comercio">Comércio</option>
+                  <option value="servicos">Prestação de Serviços</option>
+                  <option value="industria">Indústria</option>
+                  <option value="tecnologia">Tecnologia</option>
+                  <option value="saude">Saúde</option>
+                  <option value="educacao">Educação</option>
+                  <option value="construcao">Construção Civil</option>
+                  <option value="alimentacao">Alimentação</option>
+                  <option value="consultoria">Consultoria</option>
+                  <option value="outros">Outros</option>
+                </select>
               </div>
 
               <div>
