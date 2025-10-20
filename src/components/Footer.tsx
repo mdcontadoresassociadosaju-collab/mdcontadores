@@ -65,7 +65,6 @@ export const Footer = () => {
             </div>
           </div>
         </div>
-
         <div className="border-t border-primary-foreground/20 pt-8 text-center">
           <p className="text-sm opacity-75">
             © {currentYear} MD Contadores Associados. Todos os direitos reservados.
