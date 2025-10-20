@@ -10,8 +10,11 @@ import { FAQ } from "@/components/FAQ";
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { usePageViewTracking } from "@/hooks/use-page-view-tracking";
 
 const Index = () => {
+  usePageViewTracking();
+
   return (
     <div className="min-h-screen">
       <UrgencyBanner />
