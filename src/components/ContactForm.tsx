@@ -22,6 +22,48 @@ export const ContactForm = () => {
     campanha: "diagnostico-gratuito"
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [phoneError, setPhoneError] = useState("");
+
+  // Função para formatar e validar o telefone
+  const formatPhone = (value: string) => {
+    // Remove tudo que não é dígito
+    const numbers = value.replace(/\D/g, '');
+    
+    // Aplica a máscara (XX) XXXXX-XXXX
+    if (numbers.length <= 2) {
+      return numbers;
+    } else if (numbers.length <= 6) {
+      return `(${numbers.slice(0, 2)}) ${numbers.slice(2)}`;
+    } else if (numbers.length <= 10) {
+      return `(${numbers.slice(0, 2)}) ${numbers.slice(2, 6)}-${numbers.slice(6)}`;
+    } else {
+      return `(${numbers.slice(0, 2)}) ${numbers.slice(2, 7)}-${numbers.slice(7, 11)}`;
+    }
+  };
+
+  const validatePhone = (phone: string) => {
+    const numbers = phone.replace(/\D/g, '');
+    if (numbers.length === 0) {
+      return "";
+    } else if (numbers.length < 10) {
+      return "Número incompleto";
+    } else if (numbers.length > 11) {
+      return "Número muito longo";
+    } else if (numbers.length === 10) {
+      return ""; // Número válido (10 dígitos)
+    } else if (numbers.length === 11) {
+      return ""; // Número válido (11 dígitos)
+    }
+    return "";
+  };
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const formatted = formatPhone(e.target.value);
+    const error = validatePhone(formatted);
+    
+    setFormData({ ...formData, phone: formatted });
+    setPhoneError(error);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,9 +73,14 @@ export const ContactForm = () => {
       return;
     }
 
-    // Validate WhatsApp format (basic)
-    const phoneRegex = /^[\d\s\(\)\-\+]+$/;
-    if (!phoneRegex.test(formData.phone)) {
+    // Validate WhatsApp format
+    if (phoneError) {
+      toast.error("Por favor, insira um número de WhatsApp válido");
+      return;
+    }
+
+    const numbers = formData.phone.replace(/\D/g, '');
+    if (numbers.length < 10 || numbers.length > 11) {
       toast.error("Por favor, insira um número de WhatsApp válido");
       return;
     }
@@ -134,10 +181,13 @@ export const ContactForm = () => {
                   type="tel"
                   placeholder="(79) 9 9979-9084"
                   value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="mt-2 h-12"
+                  onChange={handlePhoneChange}
+                  className={`mt-2 h-12 ${phoneError ? 'border-red-500 focus:border-red-500' : ''}`}
                   required
                 />
+                {phoneError && (
+                  <p className="text-red-500 text-sm mt-1">{phoneError}</p>
+                )}
               </div>
 
               <div>
