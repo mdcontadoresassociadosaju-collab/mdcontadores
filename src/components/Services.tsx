@@ -28,6 +28,19 @@ export const Services = () => {
   const handleLearnMore = (service: string) => {
     const message = encodeURIComponent(`Olá, gostaria de saber mais sobre: ${service}`);
     window.open(`https://wa.me/5579999799084?text=${message}`, '_blank');
+    
+    // Track event
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'whatsapp_click', {
+        location: 'services_section',
+        service: service
+      });
+    }
+    
+    // Call Google Ads conversion tracking
+    if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
+      (window as any).gtag_report_conversion();
+    }
   };
 
   return (

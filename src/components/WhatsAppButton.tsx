@@ -12,6 +12,11 @@ export const WhatsAppButton = () => {
         location: 'floating_button'
       });
     }
+    
+    // Call Google Ads conversion tracking
+    if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
+      (window as any).gtag_report_conversion();
+    }
   };
 
   return (

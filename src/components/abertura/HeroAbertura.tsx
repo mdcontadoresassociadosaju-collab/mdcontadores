@@ -6,6 +6,18 @@ export const HeroAbertura = () => {
   const handleWhatsApp = () => {
     const message = encodeURIComponent("Olá, tenho interesse em abrir empresa ou trocar de contabilidade.");
     window.open(`https://wa.me/5579999799084?text=${message}`, '_blank');
+    
+    // Track event
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'whatsapp_click', {
+        location: 'hero_abertura'
+      });
+    }
+    
+    // Call Google Ads conversion tracking
+    if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
+      (window as any).gtag_report_conversion();
+    }
   };
 
   const handleConsultoria = () => {
