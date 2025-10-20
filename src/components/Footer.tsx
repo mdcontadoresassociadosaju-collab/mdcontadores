@@ -15,9 +15,9 @@ export const Footer = () => {
                 <Phone className="h-4 w-4" />
                 <span>(79) 9 9979-9084</span>
               </a>
-              <a href="mailto:contato@mdcontadores.com.br" className="flex items-center gap-2 hover:text-accent hover:underline transition-colors">
+              <a href="mailto:contabmm@hotmail.com" className="flex items-center gap-2 hover:text-accent hover:underline transition-colors">
                 <Mail className="h-4 w-4" />
-                <span>contato@mdcontadores.com.br</span>
+                <span>contabmm@hotmail.com</span>
               </a>
               <div className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 mt-1 flex-shrink-0" />

@@ -31,7 +31,7 @@ export const FooterAbertura = () => {
               </div>
               <div className="flex items-start gap-2">
                 <Mail className="h-3 w-3 sm:h-4 sm:w-4 mt-0.5 sm:mt-1 flex-shrink-0 text-blue-400" />
-                <span className="break-all">contato@mdcontadores.com.br</span>
+                <span className="break-all">contabmm@hotmail.com</span>
               </div>
               <div className="flex items-start gap-2">
                 <MapPin className="h-3 w-3 sm:h-4 sm:w-4 mt-0.5 sm:mt-1 flex-shrink-0 text-blue-400" />
