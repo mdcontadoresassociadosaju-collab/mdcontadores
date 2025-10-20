@@ -17,13 +17,7 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     // Otimizações para SEO e performance
-    minify: 'terser',
-    terserOptions: {
-      compress: {
-        drop_console: true,
-        drop_debugger: true,
-      },
-    },
+    minify: 'esbuild',
     rollupOptions: {
       output: {
         manualChunks: {
@@ -35,7 +29,11 @@ export default defineConfig(({ mode }) => ({
     // Otimização de assets
     assetsInlineLimit: 4096,
     cssCodeSplit: true,
+    // Garantir que favicon seja copiado
+    copyPublicDir: true,
   },
+  // Configuração para garantir que arquivos estáticos sejam servidos corretamente
+  publicDir: 'public',
   // Otimizações de preview para SEO
   preview: {
     port: 8080,
