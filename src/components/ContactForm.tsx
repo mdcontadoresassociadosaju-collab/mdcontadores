@@ -13,46 +13,82 @@ import { toast } from "sonner";
 
 export const ContactForm = () => {
   const [formData, setFormData] = useState({
-    name: "",
-    whatsapp: ""
+    nome: "",
+    phone: "",
+    email: "",
+    company: "",
+    revenue: "",
+    segment: "",
+    campanha: "diagnostico-gratuito"
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!formData.name.trim() || !formData.whatsapp.trim()) {
+    if (!formData.nome.trim() || !formData.phone.trim() || !formData.email.trim()) {
       toast.error("Por favor, preencha os campos obrigatórios");
       return;
     }
 
     // Validate WhatsApp format (basic)
     const phoneRegex = /^[\d\s\(\)\-\+]+$/;
-    if (!phoneRegex.test(formData.whatsapp)) {
+    if (!phoneRegex.test(formData.phone)) {
       toast.error("Por favor, insira um número de WhatsApp válido");
+      return;
+    }
+
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      toast.error("Por favor, insira um e-mail válido");
       return;
     }
 
     setIsSubmitting(true);
 
-    // Simulate API call
-    setTimeout(() => {
-      toast.success("Formulário enviado! Entraremos em contato em até 24h via WhatsApp.");
-      setFormData({ name: "", whatsapp: "" });
-      setIsSubmitting(false);
-      
-      // Track conversion event
-      if (typeof window !== 'undefined' && (window as any).gtag) {
-        (window as any).gtag('event', 'lead_form_submit', {
-          name: formData.name
+    try {
+      // Send data to Render server
+      const response = await fetch('https://form-md-contabilidade.onrender.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+      });
+
+      if (response.ok) {
+        toast.success("Formulário enviado! Entraremos em contato em até 24h via WhatsApp.");
+        setFormData({ 
+          nome: "", 
+          phone: "", 
+          email: "", 
+          company: "", 
+          revenue: "", 
+          segment: "", 
+          campanha: "diagnostico-gratuito" 
         });
+        
+        // Track conversion event
+        if (typeof window !== 'undefined' && (window as any).gtag) {
+          (window as any).gtag('event', 'lead_form_submit', {
+            name: formData.nome
+          });
+        }
+        
+        // Call Google Ads conversion tracking
+        if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
+          (window as any).gtag_report_conversion();
+        }
+      } else {
+        throw new Error('Erro ao enviar formulário');
       }
-      
-      // Call Google Ads conversion tracking
-      if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
-        (window as any).gtag_report_conversion();
-      }
-    }, 1000);
+    } catch (error) {
+      console.error('Erro ao enviar formulário:', error);
+      toast.error("Erro ao enviar formulário. Tente novamente ou entre em contato via WhatsApp.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -74,15 +110,15 @@ export const ContactForm = () => {
           <form onSubmit={handleSubmit} className="bg-card rounded-2xl p-8 shadow-lg border border-border animate-slide-up">
             <div className="space-y-6">
               <div>
-                <Label htmlFor="name" className="text-base">
+                <Label htmlFor="nome" className="text-base">
                   Nome completo *
                 </Label>
                 <Input
-                  id="name"
+                  id="nome"
                   type="text"
                   placeholder="Seu nome"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  value={formData.nome}
+                  onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
                   className="mt-2 h-12"
                   required
                   maxLength={100}
@@ -90,18 +126,88 @@ export const ContactForm = () => {
               </div>
 
               <div>
-                <Label htmlFor="whatsapp" className="text-base">
+                <Label htmlFor="phone" className="text-base">
                   WhatsApp *
                 </Label>
                 <Input
-                  id="whatsapp"
+                  id="phone"
                   type="tel"
                   placeholder="(79) 9 9979-9084"
-                  value={formData.whatsapp}
-                  onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   className="mt-2 h-12"
                   required
                 />
+              </div>
+
+              <div>
+                <Label htmlFor="email" className="text-base">
+                  E-mail *
+                </Label>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="seu@email.com"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className="mt-2 h-12"
+                  required
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="company" className="text-base">
+                  Nome da empresa
+                </Label>
+                <Input
+                  id="company"
+                  type="text"
+                  placeholder="Nome da sua empresa"
+                  value={formData.company}
+                  onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                  className="mt-2 h-12"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="revenue" className="text-base">
+                  Faturamento mensal
+                </Label>
+                <Select value={formData.revenue} onValueChange={(value) => setFormData({ ...formData, revenue: value })}>
+                  <SelectTrigger className="mt-2 h-12">
+                    <SelectValue placeholder="Selecione o faturamento" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="ate-5mil">Até R$ 5.000</SelectItem>
+                    <SelectItem value="5-10mil">R$ 5.000 - R$ 10.000</SelectItem>
+                    <SelectItem value="10-20mil">R$ 10.000 - R$ 20.000</SelectItem>
+                    <SelectItem value="20-50mil">R$ 20.000 - R$ 50.000</SelectItem>
+                    <SelectItem value="acima-50mil">Acima de R$ 50.000</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <Label htmlFor="segment" className="text-base">
+                  Segmento da empresa
+                </Label>
+                <Select value={formData.segment} onValueChange={(value) => setFormData({ ...formData, segment: value })}>
+                  <SelectTrigger className="mt-2 h-12">
+                    <SelectValue placeholder="Selecione o segmento" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="comercio">Comércio</SelectItem>
+                    <SelectItem value="servicos">Prestação de Serviços</SelectItem>
+                    <SelectItem value="industria">Indústria</SelectItem>
+                    <SelectItem value="tecnologia">Tecnologia</SelectItem>
+                    <SelectItem value="saude">Saúde</SelectItem>
+                    <SelectItem value="educacao">Educação</SelectItem>
+                    <SelectItem value="construcao">Construção Civil</SelectItem>
+                    <SelectItem value="alimentacao">Alimentação</SelectItem>
+                    <SelectItem value="consultoria">Consultoria</SelectItem>
+                    <SelectItem value="outros">Outros</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
 
 

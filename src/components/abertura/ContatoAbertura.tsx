@@ -7,24 +7,27 @@ import { CheckCircle } from "lucide-react";
 
 export const ContatoAbertura = () => {
   const [formData, setFormData] = useState({
-    name: "",
-    whatsapp: "",
+    nome: "",
+    phone: "",
     email: "",
-    segmento: "",
-    servico: ""
+    company: "",
+    revenue: "",
+    segment: "",
+    servico: "",
+    campanha: "abertura-troca"
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!formData.name.trim() || !formData.whatsapp.trim() || !formData.email.trim()) {
+    if (!formData.nome.trim() || !formData.phone.trim() || !formData.email.trim()) {
       toast.error("Por favor, preencha os campos obrigatórios");
       return;
     }
 
     const phoneRegex = /^[\d\s\(\)\-\+]+$/;
-    if (!phoneRegex.test(formData.whatsapp)) {
+    if (!phoneRegex.test(formData.phone)) {
       toast.error("Por favor, insira um número de WhatsApp válido");
       return;
     }
@@ -37,23 +40,49 @@ export const ContatoAbertura = () => {
 
     setIsSubmitting(true);
 
-    setTimeout(() => {
-      toast.success("Formulário enviado! Entraremos em contato em até 24h via WhatsApp.");
-      setFormData({ name: "", whatsapp: "", email: "", segmento: "", servico: "" });
-      setIsSubmitting(false);
-      
-      if (typeof window !== 'undefined' && (window as any).gtag) {
-        (window as any).gtag('event', 'consultoria_submit', {
-          name: formData.name,
-          servico: formData.servico
+    try {
+      // Send data to Render server
+      const response = await fetch('https://form-md-contabilidade.onrender.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+      });
+
+      if (response.ok) {
+        toast.success("Formulário enviado! Entraremos em contato em até 24h via WhatsApp.");
+        setFormData({ 
+          nome: "", 
+          phone: "", 
+          email: "", 
+          company: "", 
+          revenue: "", 
+          segment: "", 
+          servico: "", 
+          campanha: "abertura-troca" 
         });
+        
+        if (typeof window !== 'undefined' && (window as any).gtag) {
+          (window as any).gtag('event', 'consultoria_submit', {
+            name: formData.nome,
+            servico: formData.servico
+          });
+        }
+        
+        // Call Google Ads conversion tracking
+        if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
+          (window as any).gtag_report_conversion();
+        }
+      } else {
+        throw new Error('Erro ao enviar formulário');
       }
-      
-      // Call Google Ads conversion tracking
-      if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
-        (window as any).gtag_report_conversion();
-      }
-    }, 1000);
+    } catch (error) {
+      console.error('Erro ao enviar formulário:', error);
+      toast.error("Erro ao enviar formulário. Tente novamente ou entre em contato via WhatsApp.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -72,15 +101,15 @@ export const ContatoAbertura = () => {
           <form onSubmit={handleSubmit} className="bg-gray-50 rounded-xl p-4 sm:p-6 lg:p-8 shadow-sm animate-slide-up">
             <div className="space-y-4 sm:space-y-6">
               <div>
-                <Label htmlFor="name" className="text-sm sm:text-base text-gray-700">
+                <Label htmlFor="nome" className="text-sm sm:text-base text-gray-700">
                   Nome completo *
                 </Label>
                 <Input
-                  id="name"
+                  id="nome"
                   type="text"
                   placeholder="Seu nome"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  value={formData.nome}
+                  onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
                   className="mt-2 h-10 sm:h-12 bg-white text-sm sm:text-base"
                   required
                   maxLength={100}
@@ -88,15 +117,15 @@ export const ContatoAbertura = () => {
               </div>
 
               <div>
-                <Label htmlFor="whatsapp" className="text-sm sm:text-base text-gray-700">
+                <Label htmlFor="phone" className="text-sm sm:text-base text-gray-700">
                   WhatsApp *
                 </Label>
                 <Input
-                  id="whatsapp"
+                  id="phone"
                   type="tel"
                   placeholder="(79) 9 9979-9084"
-                  value={formData.whatsapp}
-                  onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   className="mt-2 h-10 sm:h-12 bg-white text-sm sm:text-base"
                   required
                 />
@@ -118,13 +147,46 @@ export const ContatoAbertura = () => {
               </div>
 
               <div>
-                <Label htmlFor="segmento" className="text-sm sm:text-base text-gray-700">
+                <Label htmlFor="company" className="text-sm sm:text-base text-gray-700">
+                  Nome da empresa
+                </Label>
+                <Input
+                  id="company"
+                  type="text"
+                  placeholder="Nome da sua empresa"
+                  value={formData.company}
+                  onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                  className="mt-2 h-10 sm:h-12 bg-white text-sm sm:text-base"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="revenue" className="text-sm sm:text-base text-gray-700">
+                  Faturamento mensal
+                </Label>
+                <select
+                  id="revenue"
+                  value={formData.revenue}
+                  onChange={(e) => setFormData({ ...formData, revenue: e.target.value })}
+                  className="mt-2 h-10 sm:h-12 w-full bg-white border border-gray-300 rounded-xl px-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base"
+                >
+                  <option value="">Selecione o faturamento</option>
+                  <option value="ate-5mil">Até R$ 5.000</option>
+                  <option value="5-10mil">R$ 5.000 - R$ 10.000</option>
+                  <option value="10-20mil">R$ 10.000 - R$ 20.000</option>
+                  <option value="20-50mil">R$ 20.000 - R$ 50.000</option>
+                  <option value="acima-50mil">Acima de R$ 50.000</option>
+                </select>
+              </div>
+
+              <div>
+                <Label htmlFor="segment" className="text-sm sm:text-base text-gray-700">
                   Segmento da empresa
                 </Label>
                 <select
-                  id="segmento"
-                  value={formData.segmento}
-                  onChange={(e) => setFormData({ ...formData, segmento: e.target.value })}
+                  id="segment"
+                  value={formData.segment}
+                  onChange={(e) => setFormData({ ...formData, segment: e.target.value })}
                   className="mt-2 h-10 sm:h-12 w-full bg-white border border-gray-300 rounded-xl px-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm sm:text-base"
                 >
                   <option value="">Selecione o segmento</option>
