@@ -1,73 +1,91 @@
-# Welcome to your Lovable project
+# MD Contadores Associados - Site Institucional
 
-## Project info
+Site institucional da MD Contadores Associados, desenvolvido com React + TypeScript + Vite.
 
-**URL**: https://lovable.dev/projects/a8169a0d-e386-4936-af13-07992e68b755
+## Sobre o Projeto
 
-## How can I edit this code?
+Este é o site oficial da MD Contadores Associados, uma empresa de consultoria contábil e fiscal especializada em MEI e pequenas empresas.
 
-There are several ways of editing your application.
+## Tecnologias Utilizadas
 
-**Use Lovable**
+- **React 18** - Biblioteca para interfaces de usuário
+- **TypeScript** - Superset do JavaScript com tipagem estática
+- **Vite** - Build tool moderna e rápida
+- **Tailwind CSS** - Framework CSS utilitário
+- **Lucide React** - Ícones modernos
+- **Sonner** - Notificações toast
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/a8169a0d-e386-4936-af13-07992e68b755) and start prompting.
+## Funcionalidades
 
-Changes made via Lovable will be committed automatically to this repo.
+- ✅ **Formulários de contato** com validação em tempo real
+- ✅ **Integração com servidor** para coleta de leads
+- ✅ **Google Analytics** e **Microsoft Clarity** para tracking
+- ✅ **Design responsivo** para mobile e desktop
+- ✅ **Validação de WhatsApp** com máscara automática
+- ✅ **Páginas otimizadas** para SEO
 
-**Use your preferred IDE**
+## Desenvolvimento
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+Para iniciar o desenvolvimento:
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+1. **Clone o repositório**
+   ```bash
+   git clone <url-do-repositorio>
+   cd caixa-segura-contabilidade
+   ```
 
-Follow these steps:
+2. **Instale as dependências**
+   ```bash
+   npm install
+   ```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+3. **Inicie o servidor de desenvolvimento**
+   ```bash
+   npm run dev
+   ```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+4. **Abra no navegador**
+   Navegue para [http://localhost:8080](http://localhost:8080)
 
-# Step 3: Install the necessary dependencies.
-npm i
+## Build para Produção
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+Para construir o projeto para produção:
+
+```bash
+npm run build
 ```
 
-**Edit a file directly in GitHub**
+Os arquivos construídos estarão no diretório `dist`.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Deploy
 
-**Use GitHub Codespaces**
+### Deploy na Vercel
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+1. Faça push do código para GitHub
+2. Conecte seu repositório GitHub à Vercel
+3. Deploy automático!
 
-## What technologies are used for this project?
+### Deploy em outros provedores
 
-This project is built with:
+O projeto pode ser deployado em qualquer provedor que suporte aplicações React estáticas:
+- Netlify
+- GitHub Pages
+- AWS S3 + CloudFront
+- Firebase Hosting
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Estrutura do Projeto
 
-## How can I deploy this project?
+```
+src/
+├── components/          # Componentes reutilizáveis
+│   ├── ui/             # Componentes de UI base
+│   └── abertura/       # Componentes específicos da página abertura
+├── pages/              # Páginas da aplicação
+├── hooks/              # Hooks customizados
+├── lib/                 # Utilitários
+└── assets/             # Imagens e recursos estáticos
+```
 
-Simply open [Lovable](https://lovable.dev/projects/a8169a0d-e386-4936-af13-07992e68b755) and click on Share -> Publish.
+## Contato
 
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Para dúvidas sobre o projeto, entre em contato com a equipe de desenvolvimento.
