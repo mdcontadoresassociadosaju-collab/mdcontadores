@@ -15,4 +15,30 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    // Otimizações para SEO e performance
+    minify: 'terser',
+    terserOptions: {
+      compress: {
+        drop_console: true,
+        drop_debugger: true,
+      },
+    },
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom'],
+          ui: ['lucide-react'],
+        },
+      },
+    },
+    // Otimização de assets
+    assetsInlineLimit: 4096,
+    cssCodeSplit: true,
+  },
+  // Otimizações de preview para SEO
+  preview: {
+    port: 8080,
+    host: "::",
+  },
 }));

@@ -77,8 +77,11 @@ export const Hero = () => {
             <div className="rounded-3xl overflow-hidden shadow-2xl">
               <img 
                 src={heroImage} 
-                alt="Contador consultando empresário com documentos" 
+                alt="Consultoria contábil para MEI e pequenas empresas - Contador especializado em planejamento tributário e abertura de empresa" 
                 className="w-full h-auto object-cover"
+                loading="eager"
+                width="600"
+                height="400"
               />
             </div>
           </div>
