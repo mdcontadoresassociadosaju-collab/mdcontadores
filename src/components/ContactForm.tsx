@@ -121,6 +121,14 @@ export const ContactForm = () => {
           (window as any).gtag('event', 'lead_form_submit', {
             name: formData.nome
           });
+          
+          // Google Ads conversion event
+          (window as any).gtag('event', 'conversion', {
+            'send_to': 'AW-17657734705/y37FCIDav70bELHM7uNB',
+            'value': 1.0,
+            'currency': 'BRL',
+            'transaction_id': ''
+          });
         }
         
         // Call Google Ads conversion tracking
