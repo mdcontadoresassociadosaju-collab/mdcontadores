@@ -11,6 +11,11 @@ export const ComoFuncionaAbertura = () => {
         location: 'como_funciona_abertura'
       });
     }
+    
+    // Call Google Ads conversion tracking
+    if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
+      (window as any).gtag_report_conversion();
+    }
   };
 
   const handleConsultoria = () => {

@@ -97,7 +97,7 @@
       gtag('config', 'AW-17657734705');
     </script>
 
-    <!-- Event snippet for Solicitar cotação conversion page
+    <!-- Event snippet for Compra conversion page
     In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
     <script>
     function gtag_report_conversion(url) {
@@ -107,9 +107,10 @@
         }
       };
       gtag('event', 'conversion', {
-          'send_to': 'AW-17657734705/UvdiCJrL1bAbELHM7uNB',
+          'send_to': 'AW-17657734705/y37FCIDav70bELHM7uNB',
           'value': 1.0,
           'currency': 'BRL',
+          'transaction_id': '',
           'event_callback': callback
       });
       return false;
