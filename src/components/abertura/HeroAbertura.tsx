@@ -47,23 +47,27 @@ export const HeroAbertura = () => {
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-8 sm:mb-12 animate-slide-up">
             <Button 
               size="lg"
-              onClick={handleConsultoria}
-              className="bg-blue-600 text-white hover:bg-blue-700 hover:shadow-lg transition-all duration-300 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto"
+              onClick={handleWhatsApp}
+              className="bg-blue-600 text-white hover:bg-blue-700 hover:shadow-lg transition-all duration-300 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto font-semibold"
             >
-              <CheckCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
-              <span className="hidden sm:inline">Troque De Contador</span>
-              <span className="sm:hidden">Troque De Contador</span>
+              <MessageCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+              <span>Abra Sua Empresa Grátis Agora</span>
             </Button>
             <Button 
               variant="outline"
               size="lg"
-              onClick={handleWhatsApp}
-              className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 hover:text-blue-700 hover:shadow-lg transition-all duration-300 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto"
+              onClick={handleConsultoria}
+              className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 hover:text-blue-700 hover:shadow-lg transition-all duration-300 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto font-semibold"
             >
-              <MessageCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
-              <span className="hidden sm:inline">Abra Sua Empresa Grátis</span>
-              <span className="sm:hidden">Abra Sua Empresa Grátis</span>
+              <CheckCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+              <span>Troque De Contador Sem Risco</span>
             </Button>
+          </div>
+          
+          <div className="text-center mb-6 sm:mb-8 animate-fade-in">
+            <p className="text-sm sm:text-base text-gray-500">
+              ✅ Consultoria 100% gratuita | ✅ Sem compromisso | ✅ Resposta em até 24h
+            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mt-12 sm:mt-16 text-center">

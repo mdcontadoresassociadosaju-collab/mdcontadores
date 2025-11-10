@@ -139,10 +139,13 @@ export const ContatoAbertura = () => {
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-8 sm:mb-12 animate-fade-in">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
-              Agende sua consultoria gratuita
+              Agende sua consultoria gratuita agora
             </h2>
-            <p className="text-base sm:text-lg text-gray-600">
+            <p className="text-base sm:text-lg text-gray-600 mb-2">
               Responderemos em até 24h. Sem compromisso, sem custo.
+            </p>
+            <p className="text-sm sm:text-base text-blue-600 font-semibold">
+              ⚡ Últimas vagas disponíveis esta semana
             </p>
           </div>
 
@@ -274,20 +277,20 @@ export const ContatoAbertura = () => {
               <Button 
                 type="submit"
                 size="lg"
-                className="w-full bg-blue-600 text-white hover:bg-blue-700 h-10 sm:h-12 text-sm sm:text-base"
+                className="w-full bg-blue-600 text-white hover:bg-blue-700 h-10 sm:h-12 text-sm sm:text-base font-semibold shadow-lg"
                 disabled={isSubmitting}
               >
                 <CheckCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
-                <span className="hidden sm:inline">
-                  {isSubmitting ? "Enviando..." : "Agendar consultoria gratuita"}
-                </span>
-                <span className="sm:hidden">
-                  {isSubmitting ? "Enviando..." : "Agendar consultoria"}
+                <span>
+                  {isSubmitting ? "Enviando..." : "✅ Agendar consultoria gratuita agora"}
                 </span>
               </Button>
 
-              <p className="text-xs sm:text-sm text-gray-500 text-center">
+              <p className="text-xs sm:text-sm text-gray-500 text-center mt-2">
                 🔒 Responderemos em até 24h via WhatsApp. Seus dados são confidenciais.
+              </p>
+              <p className="text-xs sm:text-sm text-blue-600 text-center font-semibold mt-1">
+                ⚡ Não perca tempo - Vagas limitadas
               </p>
             </div>
           </form>
