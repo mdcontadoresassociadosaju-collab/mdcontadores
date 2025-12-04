@@ -4,7 +4,7 @@ import { MessageCircle } from "lucide-react";
 
 export const ProblemasAbertura = () => {
   const handleWhatsApp = () => {
-    const message = encodeURIComponent("Olá, tenho interesse em abrir empresa ou trocar de contabilidade.");
+    const message = encodeURIComponent("Olá, quero abrir minha empresa ou trocar de contabilidade. Preciso de ajuda urgente!");
     window.open(`https://wa.me/5579999799084?text=${message}`, '_blank');
     
     if (typeof window !== 'undefined' && (window as any).gtag) {
@@ -28,7 +28,7 @@ export const ProblemasAbertura = () => {
     {
       icon: Clock,
       title: "Tempo perdido com burocracia",
-      description: "Abrir empresa sozinho pode levar meses. Com nossa ajuda, você abre em 7 dias e foca no que realmente importa: seu negócio."
+      description: "Abrir empresa sozinho pode levar meses. Com nossa ajuda, você abre em 48h e foca no que realmente importa: seu negócio."
     },
     {
       icon: DollarSign,
@@ -46,11 +46,17 @@ export const ProblemasAbertura = () => {
     <section className="py-12 sm:py-16 md:py-20 bg-red-50">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center mb-8 sm:mb-12 animate-fade-in">
+          <div className="inline-block bg-red-600 text-white px-4 py-2 rounded-full text-sm sm:text-base font-bold mb-4 animate-pulse">
+            ⚠️ ATENÇÃO: Estes problemas custam milhares de reais por ano
+          </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
             Você está perdendo tempo e dinheiro?
           </h2>
-          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
-            <strong>9 em cada 10 empresas</strong> enfrentam esses problemas. Não seja mais uma vítima.
+          <p className="text-base sm:text-lg text-gray-700 max-w-2xl mx-auto font-semibold">
+            <strong className="text-red-600">9 em cada 10 empresas</strong> enfrentam esses problemas. Não seja mais uma vítima.
+          </p>
+          <p className="text-sm sm:text-base text-gray-600 max-w-2xl mx-auto mt-2">
+            Evite multas, juros e problemas fiscais. Aja agora antes que seja tarde.
           </p>
         </div>
 
@@ -81,14 +87,20 @@ export const ProblemasAbertura = () => {
         </div>
 
         <div className="text-center animate-slide-up">
+          <p className="text-sm sm:text-base text-gray-600 mb-4 font-medium">
+            🚨 Não deixe esses problemas custarem seu dinheiro. Resolva agora mesmo!
+          </p>
           <Button 
             size="lg"
             onClick={handleWhatsApp}
-            className="bg-red-600 text-white hover:bg-red-700 hover:shadow-lg transition-all duration-300 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4"
+            className="bg-yellow-400 hover:bg-yellow-300 text-gray-900 text-lg sm:text-xl font-bold px-8 sm:px-12 py-4 sm:py-6 shadow-2xl hover:shadow-yellow-300/50 transition-all duration-300 transform hover:scale-105"
           >
-            <MessageCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
-            Resolver agora via WhatsApp
+            <MessageCircle className="mr-2 h-5 w-5 sm:h-6 sm:w-6" />
+            RESOLVER AGORA - CONSULTORIA GRÁTIS
           </Button>
+          <p className="text-xs sm:text-sm text-gray-500 mt-3">
+            ✅ Resposta em até 24h • Sem compromisso • 100% Grátis
+          </p>
         </div>
       </div>
     </section>

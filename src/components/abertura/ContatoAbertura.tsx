@@ -138,14 +138,17 @@ export const ContatoAbertura = () => {
       <div className="container mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-8 sm:mb-12 animate-fade-in">
+            <div className="inline-block bg-yellow-400 text-gray-900 px-4 py-2 rounded-full text-sm sm:text-base font-bold mb-4 animate-pulse">
+              🚨 ÚLTIMAS 3 VAGAS ESTA SEMANA 🚨
+            </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
-              Agende sua consultoria gratuita agora
+              Preencha Agora e Receba Sua Consultoria <span className="text-blue-600">100% Grátis</span>
             </h2>
-            <p className="text-base sm:text-lg text-gray-600 mb-2">
-              Responderemos em até 24h. Sem compromisso, sem custo.
+            <p className="text-base sm:text-lg text-gray-700 mb-2 font-semibold">
+              ✅ Resposta garantida em até 24h via WhatsApp
             </p>
-            <p className="text-sm sm:text-base text-blue-600 font-semibold">
-              ⚡ Últimas vagas disponíveis esta semana
+            <p className="text-sm sm:text-base text-gray-600">
+              Sem compromisso • Sem custo • Sem burocracia
             </p>
           </div>
 
@@ -277,20 +280,20 @@ export const ContatoAbertura = () => {
               <Button 
                 type="submit"
                 size="lg"
-                className="w-full bg-blue-600 text-white hover:bg-blue-700 h-10 sm:h-12 text-sm sm:text-base font-semibold shadow-lg"
+                className="w-full bg-yellow-400 hover:bg-yellow-300 text-gray-900 h-12 sm:h-14 text-base sm:text-lg md:text-xl font-bold shadow-2xl hover:shadow-yellow-300/50 transition-all duration-300 transform hover:scale-105"
                 disabled={isSubmitting}
               >
-                <CheckCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+                <CheckCircle className="mr-2 h-5 w-5 sm:h-6 sm:w-6" />
                 <span>
-                  {isSubmitting ? "Enviando..." : "✅ Agendar consultoria gratuita agora"}
+                  {isSubmitting ? "Enviando..." : "🚀 QUERO MINHA CONSULTORIA GRÁTIS AGORA"}
                 </span>
               </Button>
 
-              <p className="text-xs sm:text-sm text-gray-500 text-center mt-2">
-                🔒 Responderemos em até 24h via WhatsApp. Seus dados são confidenciais.
+              <p className="text-xs sm:text-sm text-gray-600 text-center mt-3 font-medium">
+                🔒 Seus dados são 100% confidenciais • Resposta garantida em até 24h via WhatsApp
               </p>
-              <p className="text-xs sm:text-sm text-blue-600 text-center font-semibold mt-1">
-                ⚡ Não perca tempo - Vagas limitadas
+              <p className="text-xs sm:text-sm text-yellow-600 text-center font-bold mt-2">
+                ⚡ Últimas 3 vagas disponíveis esta semana - Não perca esta oportunidade
               </p>
             </div>
           </form>

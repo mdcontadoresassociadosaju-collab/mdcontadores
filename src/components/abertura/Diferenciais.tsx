@@ -1,6 +1,21 @@
-import { UserCheck, Shield, Rocket, FileCheck } from "lucide-react";
+import { UserCheck, Shield, Rocket, FileCheck, MessageCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export const Diferenciais = () => {
+  const handleWhatsApp = () => {
+    const message = encodeURIComponent("Olá, quero abrir minha empresa ou trocar de contabilidade. Preciso de ajuda urgente!");
+    window.open(`https://wa.me/5579999799084?text=${message}`, '_blank');
+    
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'whatsapp_click', {
+        location: 'diferenciais_abertura'
+      });
+    }
+    
+    if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
+      (window as any).gtag_report_conversion();
+    }
+  };
   const benefits = [
     {
       icon: UserCheck,
@@ -31,8 +46,8 @@ export const Diferenciais = () => {
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
             Por que escolher a MD Contadores?
           </h2>
-          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
-            Nosso compromisso é tornar sua experiência simples, segura e eficiente
+          <p className="text-base sm:text-lg text-gray-700 max-w-2xl mx-auto font-semibold">
+            Mais de <span className="text-blue-600">237 empresas</span> já confiaram em nós. Veja o que você ganha:
           </p>
         </div>
 
@@ -58,6 +73,23 @@ export const Diferenciais = () => {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="text-center mt-8 sm:mt-12 animate-slide-up">
+          <p className="text-base sm:text-lg text-gray-700 mb-4 font-semibold">
+            🎯 Quer esses benefícios para sua empresa? Comece agora, é grátis!
+          </p>
+          <Button 
+            size="lg"
+            onClick={handleWhatsApp}
+            className="bg-blue-600 hover:bg-blue-700 text-white text-lg sm:text-xl font-bold px-8 sm:px-12 py-4 sm:py-6 shadow-2xl hover:shadow-blue-300/50 transition-all duration-300 transform hover:scale-105"
+          >
+            <MessageCircle className="mr-2 h-5 w-5 sm:h-6 sm:w-6" />
+            FALAR COM ESPECIALISTA AGORA
+          </Button>
+          <p className="text-xs sm:text-sm text-gray-500 mt-3">
+            ✅ Consultoria 100% Grátis • Resposta em 24h • Sem compromisso
+          </p>
         </div>
       </div>
     </section>

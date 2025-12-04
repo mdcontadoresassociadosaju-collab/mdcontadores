@@ -1,10 +1,24 @@
-import { Star } from "lucide-react";
+import { Star, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import googleLogo from "@/assets/google.svg";
 import { useState, useEffect } from "react";
 
 export const ProvaSocial = () => {
+  const handleWhatsApp = () => {
+    const message = encodeURIComponent("Olá, quero abrir minha empresa ou trocar de contabilidade. Preciso de ajuda urgente!");
+    window.open(`https://wa.me/5579999799084?text=${message}`, '_blank');
+    
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'whatsapp_click', {
+        location: 'prova_social_abertura'
+      });
+    }
+    
+    if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
+      (window as any).gtag_report_conversion();
+    }
+  };
   const [scrollPosition, setScrollPosition] = useState(0);
   const testimonials = [
     {
@@ -218,6 +232,24 @@ export const ProvaSocial = () => {
                 );
               })}
             </div>
+          </div>
+
+          {/* CTA após Prova Social */}
+          <div className="text-center mt-8 sm:mt-12 mb-8 sm:mb-12 animate-slide-up">
+            <p className="text-base sm:text-lg text-gray-700 mb-4 font-semibold">
+              ⭐ Junte-se a mais de 237 empresas satisfeitas. Comece agora, é grátis!
+            </p>
+            <Button 
+              size="lg"
+              onClick={handleWhatsApp}
+              className="bg-yellow-400 hover:bg-yellow-300 text-gray-900 text-lg sm:text-xl font-bold px-8 sm:px-12 py-4 sm:py-6 shadow-2xl hover:shadow-yellow-300/50 transition-all duration-300 transform hover:scale-105"
+            >
+              <MessageCircle className="mr-2 h-5 w-5 sm:h-6 sm:w-6" />
+              FALAR COM ESPECIALISTA AGORA
+            </Button>
+            <p className="text-xs sm:text-sm text-gray-500 mt-3">
+              ✅ Consultoria 100% Grátis • Resposta em 24h • Sem compromisso
+            </p>
           </div>
         </div>
       </div>

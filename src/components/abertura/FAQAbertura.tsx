@@ -4,8 +4,24 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
+import { MessageCircle } from "lucide-react";
 
 export const FAQAbertura = () => {
+  const handleWhatsApp = () => {
+    const message = encodeURIComponent("Olá, quero abrir minha empresa ou trocar de contabilidade. Preciso de ajuda urgente!");
+    window.open(`https://wa.me/5579999799084?text=${message}`, '_blank');
+    
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'whatsapp_click', {
+        location: 'faq_abertura'
+      });
+    }
+    
+    if (typeof window !== 'undefined' && (window as any).gtag_report_conversion) {
+      (window as any).gtag_report_conversion();
+    }
+  };
   const faqs = [
     {
       question: "Posso trocar de contabilidade sem risco?",
@@ -13,7 +29,7 @@ export const FAQAbertura = () => {
     },
     {
       question: "Quanto tempo leva para abrir minha empresa?",
-      answer: "Em média 7 dias úteis, sem burocracia complicada. Cuidamos de toda a documentação e registro para você, tornando o processo rápido e sem dor de cabeça."
+      answer: "Em média 48h, sem burocracia complicada. Cuidamos de toda a documentação e registro para você, tornando o processo rápido e sem dor de cabeça."
     },
     {
       question: "Preciso ir até o escritório para contratar?",
@@ -50,6 +66,23 @@ export const FAQAbertura = () => {
               </AccordionItem>
             ))}
           </Accordion>
+
+          <div className="text-center mt-8 sm:mt-12 animate-slide-up">
+            <p className="text-base sm:text-lg text-gray-700 mb-4 font-semibold">
+              💡 Ainda tem dúvidas? Fale com nosso especialista agora, é grátis!
+            </p>
+            <Button 
+              size="lg"
+              onClick={handleWhatsApp}
+              className="bg-yellow-400 hover:bg-yellow-300 text-gray-900 text-lg sm:text-xl font-bold px-8 sm:px-12 py-4 sm:py-6 shadow-2xl hover:shadow-yellow-300/50 transition-all duration-300 transform hover:scale-105"
+            >
+              <MessageCircle className="mr-2 h-5 w-5 sm:h-6 sm:w-6" />
+              FALAR COM ESPECIALISTA AGORA
+            </Button>
+            <p className="text-xs sm:text-sm text-gray-500 mt-3">
+              ✅ Consultoria 100% Grátis • Resposta em 24h • Sem compromisso
+            </p>
+          </div>
         </div>
       </div>
     </section>

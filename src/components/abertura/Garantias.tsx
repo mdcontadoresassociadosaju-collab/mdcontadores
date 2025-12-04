@@ -4,7 +4,7 @@ import { MessageCircle } from "lucide-react";
 
 export const Garantias = () => {
   const handleWhatsApp = () => {
-    const message = encodeURIComponent("Olá, tenho interesse em abrir empresa ou trocar de contabilidade.");
+    const message = encodeURIComponent("Olá, quero abrir minha empresa ou trocar de contabilidade. Preciso de ajuda urgente!");
     window.open(`https://wa.me/5579999799084?text=${message}`, '_blank');
     
     if (typeof window !== 'undefined' && (window as any).gtag) {
@@ -28,7 +28,7 @@ export const Garantias = () => {
     {
       icon: CheckCircle2,
       title: "Processo garantido",
-      description: "Abertura em média de 7 dias úteis ou sua troca de contabilidade sem complicações."
+      description: "Abertura em média de 48h ou sua troca de contabilidade sem complicações."
     },
     {
       icon: Clock,
@@ -79,14 +79,20 @@ export const Garantias = () => {
         </div>
 
         <div className="text-center animate-slide-up">
+          <p className="text-base sm:text-lg text-gray-700 mb-4 font-semibold">
+            🛡️ Todas essas garantias sem custo. Comece sua consultoria grátis agora!
+          </p>
           <Button 
             size="lg"
             onClick={handleWhatsApp}
-            className="bg-green-600 text-white hover:bg-green-700 hover:shadow-lg transition-all duration-300 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4"
+            className="bg-yellow-400 hover:bg-yellow-300 text-gray-900 text-lg sm:text-xl font-bold px-8 sm:px-12 py-4 sm:py-6 shadow-2xl hover:shadow-yellow-300/50 transition-all duration-300 transform hover:scale-105"
           >
-            <MessageCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
-            Começar agora - É grátis
+            <MessageCircle className="mr-2 h-5 w-5 sm:h-6 sm:w-6" />
+            GARANTIR MINHA VAGA AGORA
           </Button>
+          <p className="text-xs sm:text-sm text-gray-500 mt-3">
+            ✅ Consultoria 100% Grátis • Resposta em 24h • Sem compromisso
+          </p>
         </div>
       </div>
     </section>

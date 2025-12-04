@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 
 export const ComoFuncionaAbertura = () => {
   const handleWhatsApp = () => {
-    const message = encodeURIComponent("Olá, tenho interesse em abrir empresa ou trocar de contabilidade.");
+    const message = encodeURIComponent("Olá, quero abrir minha empresa ou trocar de contabilidade. Preciso de ajuda urgente!");
     window.open(`https://wa.me/5579999799084?text=${message}`, '_blank');
     
     if (typeof window !== 'undefined' && (window as any).gtag) {
@@ -39,7 +39,7 @@ export const ComoFuncionaAbertura = () => {
       icon: Rocket,
       number: "03",
       title: "Execução rápida e segura",
-      description: "Cuidamos de toda documentação e burocracia. Em média, abertura em 7 dias úteis."
+      description: "Cuidamos de toda documentação e burocracia. Em média, abertura em 48h."
     }
   ];
 
@@ -85,24 +85,31 @@ export const ComoFuncionaAbertura = () => {
           ))}
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center animate-slide-up">
-          <Button 
-            size="lg"
-            onClick={handleConsultoria}
-            className="bg-blue-600 text-white hover:bg-blue-700 hover:shadow-lg transition-all duration-300 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto"
-          >
-            <CheckCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
-            Agendar consultoria gratuita
-          </Button>
-          <Button 
-            variant="outline"
-            size="lg"
-            onClick={handleWhatsApp}
-            className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 hover:text-blue-700 hover:shadow-lg transition-all duration-300 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto"
-          >
-            <MessageCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
-            Falar no WhatsApp agora
-          </Button>
+        <div className="text-center animate-slide-up">
+          <p className="text-base sm:text-lg text-gray-700 mb-4 font-semibold">
+            ⚡ Processo simples em 3 passos. Comece agora, é grátis!
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+            <Button 
+              size="lg"
+              onClick={handleWhatsApp}
+              className="bg-yellow-400 hover:bg-yellow-300 text-gray-900 text-lg sm:text-xl font-bold px-8 sm:px-12 py-4 sm:py-6 shadow-2xl hover:shadow-yellow-300/50 transition-all duration-300 transform hover:scale-105 w-full sm:w-auto"
+            >
+              <MessageCircle className="mr-2 h-5 w-5 sm:h-6 sm:w-6" />
+              FALAR COM ESPECIALISTA AGORA
+            </Button>
+            <Button 
+              size="lg"
+              onClick={handleConsultoria}
+              className="bg-blue-600 text-white hover:bg-blue-700 hover:shadow-lg transition-all duration-300 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto"
+            >
+              <CheckCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+              Preencher formulário
+            </Button>
+          </div>
+          <p className="text-xs sm:text-sm text-gray-500 mt-3">
+            ✅ Consultoria 100% Grátis • Resposta em 24h • Sem compromisso
+          </p>
         </div>
       </div>
     </section>
